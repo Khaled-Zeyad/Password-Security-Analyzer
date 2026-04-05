@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Security Analyzer</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="badge">NIST SP 800-63B COMPLIANT</div>
+    <h1>Password <span>Security</span><br>Analyzer</h1>
+    <p class="subtitle">// entropy · breach detection · nist validation</p>
+  </header>
+
+  <div class="panel">
+    <label class="input-label">ENTER PASSWORD</label>
+    <div class="input-wrap">
+      <input type="password" id="pwInput" placeholder="••••••••••••••••" autocomplete="new-password" spellcheck="false" />
+      <button class="toggle-vis" id="toggleVis" title="Toggle visibility">👁</button>
+    </div>
+
+    <!-- Strength bar -->
+    <div class="strength-row">
+      <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
+      <span class="strength-label" id="strengthLabel">—</span>
+    </div>
+
+    <!-- Metrics -->
+    <div class="metrics-row">
+      <div class="metric">
+        <span class="metric-val" id="metLen">0</span>
+        <span class="metric-key">LENGTH</span>
+      </div>
+      <div class="metric">
+        <span class="metric-val" id="metEntropy">0</span>
+        <span class="metric-key">ENTROPY (bits)</span>
+      </div>
+      <div class="metric">
+        <span class="metric-val" id="metCrack">—</span>
+        <span class="metric-key">CRACK TIME</span>
+      </div>
+    </div>
+
+    <!-- Checklist -->
+    <div class="checks-title">VALIDATION CHECKS</div>
+    <div class="checks">
+      <div class="check" id="chkLen">
+        <div class="check-icon">✓</div>
+        <span>≥ 15 characters (NIST)</span>
+      </div>
+      <div class="check" id="chkUpper">
+        <div class="check-icon">✓</div>
+        <span>Uppercase letter</span>
+      </div>
+      <div class="check" id="chkLower">
+        <div class="check-icon">✓</div>
+        <span>Lowercase letter</span>
+      </div>
+      <div class="check" id="chkNum">
+        <div class="check-icon">✓</div>
+        <span>Number</span>
+      </div>
+      <div class="check" id="chkSpecial">
+        <div class="check-icon">✓</div>
+        <span>Special character</span>
+      </div>
+      <div class="check" id="chkEntropy">
+        <div class="check-icon">✓</div>
+        <span>High entropy (≥ 50 bits)</span>
+      </div>
+      <div class="check" id="chkNoRepeat">
+        <div class="check-icon">✓</div>
+        <span>No repeated chars</span>
+      </div>
+      <div class="check" id="chkNoSeq">
+        <div class="check-icon">✓</div>
+        <span>No sequential chars</span>
+      </div>
+    </div>
+
+    <!-- NIST compliance -->
+    <div class="checks-title">NIST SP 800-63B STATUS</div>
+    <div class="nist-row">
+      <span>MIN LENGTH (15 chars)</span>
+      <span id="nistLen" class="nist-fail">✗ FAIL</span>
+    </div>
+    <div class="nist-row">
+      <span>NOT A COMMON PASSWORD</span>
+      <span id="nistCommon" class="nist-warn">? PENDING</span>
+    </div>
+    <div class="nist-row">
+      <span>ENTROPY SUFFICIENT</span>
+      <span id="nistEntropy" class="nist-fail">✗ FAIL</span>
+    </div>
+
+    <button class="submit-btn" id="submitBtn" disabled>
+      <span id="submitTxt">▶ ANALYZE &amp; CHECK BREACH DATABASE</span>
+    </button>
+
+    <div class="breach-panel" id="breachPanel"></div>
+  </div>
+
+  <p class="footer-note">
+    Breach check via <a href="https://haveibeenpwned.com/API/v3" target="_blank">HaveIBeenPwned API</a> 
+    using k-anonymity — your password is never sent in full
+  </p>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
